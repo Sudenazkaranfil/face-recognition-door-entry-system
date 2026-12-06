@@ -1,11 +1,21 @@
+"""Create augmented copies (rotation, brightness, zoom, flip, ...) of every face image.
+
+Usage: python face_recognition/data_augmentation.py --input face_dataset --output augmented_dataset
+"""
+import argparse
 import os
 import numpy as np
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.preprocessing import image
 from PIL import Image
 
-input_path = "" #your input dataset
-output_path = "" #your output dataset
+parser = argparse.ArgumentParser(description="Augment a <dataset>/<user_id>/*.jpg face dataset.")
+parser.add_argument("--input", required=True, help="input dataset folder")
+parser.add_argument("--output", required=True, help="output folder for augmented images")
+args = parser.parse_args()
+
+input_path = args.input
+output_path = args.output
 os.makedirs(output_path, exist_ok=True)
 
 datagen = ImageDataGenerator(
