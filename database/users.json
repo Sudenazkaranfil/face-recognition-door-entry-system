@@ -1,11 +1,10 @@
-// Add your own users here in the format:
 [
   {
-    "tr_id_no": "",
-    "password": "",
-    "first_name": ",
-    "last_name": "",
-    "email": "",
-    "role": ""
+    "tr_id_no": "00000000000",
+    "password": "change-me",
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "email": "jane.doe@example.com",
+    "role": "staff"
   }
 ]

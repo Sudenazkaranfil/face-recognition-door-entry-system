@@ -1,6 +1,6 @@
 import os
 import numpy as np
-from tensorflow.preprocessing.image import ImageDataGenerator
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.preprocessing import image
 from PIL import Image
 
