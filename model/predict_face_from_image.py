@@ -10,7 +10,8 @@ model_path = 'face_recognition_model.h5'  # Model dosyasını daha önce bu adla
 model = load_model(model_path)
 
 # Eğitim sırasında kullanılan sınıf isimleri (mapping)
-class_names = ['person_1', 'person_2', 'person_3', 'person_4', 'person_5', 'person_6', 'person_7']  # Bunları senin sınıflarına göre güncelle
+# Must be in the same order as the training folders (flow_from_directory sorts them alphabetically).
+class_names = ['person_1', 'person_2', 'person_3', 'person_4', 'person_5', 'person_6', 'person_7']
 
 # Test etmek istediğimiz görsellerin yolları
 image_paths = ['face_dataset/1/example_1.jpg', 'face_dataset/2/example_2.jpg', 'face_dataset/6/example_3.jpg']
