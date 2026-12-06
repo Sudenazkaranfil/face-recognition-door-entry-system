@@ -1,0 +1,13 @@
+# Tested combination: Python 3.10 / 3.11. TensorFlow 2.15 keeps Keras 2, which keras-facenet
+# and the ImageDataGenerator-based scripts expect.
+tensorflow==2.15.1
+keras-facenet==0.3.2
+mtcnn==0.1.1
+opencv-python==4.9.0.80
+numpy==1.26.4
+scipy==1.11.4
+Pillow==10.3.0
+matplotlib==3.8.4
+psycopg2-binary==2.9.9
+bcrypt==4.1.3
+python-dotenv==1.0.1

@@ -1,0 +1,18 @@
+# Secrets and local config
+.env
+labels.json
+database/users.json.local
+
+# Personal data: face images and generated embeddings
+face_dataset/
+dataset/
+augmented_dataset/
+embeddings/
+*.npy
+*.h5
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
