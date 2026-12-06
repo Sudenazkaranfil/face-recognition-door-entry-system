@@ -3,12 +3,16 @@ from mtcnn import MTCNN
 import numpy as np
 import cv2
 import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from config import DATASET_DIR, EMBEDDINGS_DIR  # noqa: E402
 
 embedder = FaceNet()
 detector = MTCNN()
 
-dataset_path = '' #your dataset file name
-embedding_path = 'embeddings'
+dataset_path = str(DATASET_DIR)  # <dataset>/<user_id>/*.jpg
+embedding_path = str(EMBEDDINGS_DIR)
 if not os.path.exists(embedding_path):
     os.makedirs(embedding_path)
 

@@ -4,16 +4,16 @@ import os
 from keras_facenet import FaceNet
 from mtcnn import MTCNN
 from scipy.spatial.distance import cosine
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from config import EMBEDDINGS_DIR, MAX_COSINE_DISTANCE, load_labels  # noqa: E402
 
 # Klasörler
-embedding_path = "embeddings"
+embedding_path = str(EMBEDDINGS_DIR)
 
-# ID → name match
-user_labels = {
-    "1": "",
-    "2": "",
-    # ...
-}
+# ID → name match (labels.json, see labels.example.json)
+user_labels = load_labels()
 
 embedder = FaceNet()
 detector = MTCNN()
@@ -46,7 +46,7 @@ while True:
         face_embedding = embedder.embeddings([face_img])[0]
 
         identity = "Taninmiyor"
-        min_dist = 0.6  # eşik değer
+        min_dist = MAX_COSINE_DISTANCE  # eşik değer
 
         for user_id, embeddings in known_embeddings.items():
             for ref_emb in embeddings:

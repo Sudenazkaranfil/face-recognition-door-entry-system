@@ -1,12 +1,12 @@
+import os
+import sys
+
 import psycopg2
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from config import DB_SETTINGS  # noqa: E402  (settings come from .env, see .env.example)
+
+
 def get_connection():
-    # Define the necessary parameters to establish a connection to the PostgreSQL database.
-    # Replace the empty strings with your actual database credentials.
-    return psycopg2.connect(
-        dbname="",          # Name of your PostgreSQL database (e.g., "face_db")
-        user="postgres",    # Username for your database (commonly "postgres")
-        password="",        # Password for your database user
-        host="localhost",   # Host address (usually "localhost" for local testing)
-        port="5432"         # Port number (default for PostgreSQL is 5432)
-    )
+    """Open a connection to the PostgreSQL user database configured in .env."""
+    return psycopg2.connect(**DB_SETTINGS)
