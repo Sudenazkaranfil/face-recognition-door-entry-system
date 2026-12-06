@@ -129,12 +129,6 @@ psql -d face_db -f schema.sql
 cd database && python main.py                            # inserts the users from users.json
 ```
 
-### Screenshots / demo
-
-| Recognition on an image | Live webcam |
-|---|---|
-| ![Image recognition](docs/screenshots/image_recognition.png) | ![Webcam recognition](docs/screenshots/webcam_recognition.png) |
-
 ### Known limitations
 - **Live-camera recognition is less reliable than recognition on still images.** During testing,
   results on still images were good, while live-camera recognition had problems that were attributed
