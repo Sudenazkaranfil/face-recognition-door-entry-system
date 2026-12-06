@@ -45,6 +45,7 @@ def main() -> None:
             if not result:
                 continue
             x, y, w, h = result[0]['box']
+            x, y = max(0, x), max(0, y)  # MTCNN can return negative coordinates near the image edge
             face = img[y:y+h, x:x+w]
             face = cv2.resize(face, (160, 160))
             face = np.asarray(face)
